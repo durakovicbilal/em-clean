@@ -2,12 +2,12 @@
 <html lang="bs">
 <head>
 <meta charset="utf-8">
-<title>EM Clean profesionalno čišćenje</title>
+<title>EM Clean – Profesionalno čišćenje</title>
 <meta name="claude:search" content="Website of EM Clean, a pressure washing and solar panel cleaning business. Visitors drag before and after photo sliders, browse services and a photo gallery, and prepare an email asking for a quote. Sky blue and navy look taken from the logo, in Bosnian, with a light and dark theme. Business landing page, portfolio site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="EM Clean: profesionalno čišćenje solarnih panela, staza, terasa, oluka i zidova. Pogledajte fotografije prije i poslije i zatražite ponudu.">
+<meta name="description" content="EM Clean: profesionalno čišćenje solarnih panela, staza, behatona, terasa, oluka i zidova. Pogledajte fotografije prije i poslije čišćenja i zatražite ponudu.">
 <meta property="og:title" content="EM Clean – Profesionalno čišćenje">
-<meta property="og:description" content="Solarni paneli, staze, terase, oluci i zidovi. Pogledajte prije i poslije.">
+<meta property="og:description" content="Solarni paneli, staze, behaton, terase, oluci i zidovi. Pogledajte kako izgledaju prije i poslije čišćenja.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://durakovicbilal.github.io/em-clean/images/share.jpg">
 <meta property="og:url" content="https://durakovicbilal.github.io/em-clean/">
@@ -78,12 +78,22 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .ba:has(input:focus-visible){outline:4px solid var(--sun);outline-offset:-4px}
 
 .head{display:grid;grid-template-columns:1.3fr 1fr;gap:16px 56px;align-items:end;margin-bottom:clamp(28px,3.5vw,48px)}
-.serv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 22px}
-.serv article{grid-column:span 2}
-.serv article:nth-child(-n+2){grid-column:span 3}
-.serv img{width:100%;height:300px;object-fit:cover;border-radius:14px;margin-bottom:16px}
-.serv article:nth-child(-n+2) img{height:400px}
-.serv p{margin-top:6px}
+.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
+.serv img{width:100%;height:280px;object-fit:cover;border-radius:14px;margin-bottom:18px}
+.serv p{margin-top:8px}
+.serv ul{margin:12px 0 0;padding:0;list-style:none}
+.serv li{position:relative;padding:3px 0 3px 28px}
+.serv li::before{content:"";position:absolute;left:3px;top:9px;width:14px;height:7px;border:solid var(--sky);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.other{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(40px,5vw,64px);padding:clamp(22px,3vw,36px);border-radius:18px;background:var(--mist)}
+.other p{margin-top:6px}
+
+.faq details{border-top:2px solid var(--line)}
+.faq details:last-child{border-bottom:2px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;font-size:20px;font-weight:700;line-height:1.3;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:30px;font-weight:500;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 40px 22px 0}
 
 .mist{background:var(--mist)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
@@ -131,6 +141,7 @@ footer img{width:96px;border-radius:12px}
 @media(max-width:900px){
  nav{display:none}
  .gal{columns:3}
+ .serv{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hero .top,.head,.solar,.contact .in{grid-template-columns:minmax(0,1fr)}
  .solar div{padding:44px max(5vw,18px) 56px}
  .solar img{min-height:0;height:340px}
@@ -138,8 +149,8 @@ footer img{width:96px;border-radius:12px}
 @media(max-width:640px){
  header .btn{display:none}
  header .home img{width:42px;height:42px}
- .serv{display:block}.serv article+article{margin-top:32px}
- .serv img,.serv article:nth-child(-n+2) img{height:270px}
+ .serv{display:block}.serv article+article{margin-top:40px}
+ .serv img{height:250px}
  .trio,.steps{grid-template-columns:minmax(0,1fr)}
  .gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px}
  .hero .ba{height:270px}.hero .ba img{object-position:62% 50%}
@@ -154,6 +165,7 @@ footer img{width:96px;border-radius:12px}
     <a href="#usluge">Usluge</a>
     <a href="#rezultati">Prije i poslije</a>
     <a href="#galerija">Galerija</a>
+    <a href="#pitanja">Pitanja</a>
   </nav>
   <button id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M19.100 4.900l-1.800 1.800M6.700 17.300l-1.800 1.800"/></svg></button>
   <a class="btn" href="#kontakt">Zatražite ponudu</a>
@@ -164,7 +176,7 @@ footer img{width:96px;border-radius:12px}
   <div class="in top">
     <h1>Profesionalno čišćenje solarnih panela, staza i terasa</h1>
     <div>
-      <p>Skidamo prljavštinu, mahovinu i korov s površina oko vašeg doma ili firme. Pomjerite klizač i pogledajte razliku.</p>
+      <p>Uklanjamo prljavštinu, mahovinu i korov oko kuća, firmi i ustanova. Pomjerite klizač i pogledajte razliku.</p>
       <div class="acts"><a class="btn" href="#kontakt">Zatražite ponudu</a><a class="btn alt" href="#galerija">Pogledajte radove</a></div>
     </div>
   </div>
@@ -172,65 +184,83 @@ footer img{width:96px;border-radius:12px}
 </section>
 
 <section class="band" id="usluge"><div class="in">
-  <div class="head"><h2>Šta čistimo</h2><p>Sve fotografije na ovoj stranici su s naših poslova.</p></div>
+  <div class="head"><h2>Šta čistimo</h2><p>Od jedne terase do krova cijele hale. Sve fotografije na ovoj stranici snimljene su na našim poslovima.</p></div>
   <div class="serv">
-    <article><img src="images/solar-cetka.webp" alt="" loading="lazy"><h3>Solarni paneli</h3><p>Četkom na teleskopskom štapu i vodom, na krovovima kuća i hala.</p></article>
-    <article><img src="images/ploce-disk.webp" alt="" loading="lazy"><h3>Staze i dvorišta</h3><p>Beton i behaton peremo pod pritiskom, a korov uklanjamo iz fuga i s ivica.</p></article>
-    <article><img src="images/terasa.webp" alt="" loading="lazy"><h3>Terase i pločice</h3><p>Rotacioni čistač pere ravnomjerno, bez tragova mlaza.</p></article>
-    <article><img src="images/oluk.webp" alt="" loading="lazy"><h3>Oluci i rubovi krova</h3><p>Uklanjamo mahovinu i naslage s teško dostupnih mjesta.</p></article>
-    <article><img src="images/zid.webp" alt="" loading="lazy"><h3>Zidovi i ograde</h3><p>Peremo zidiće, kamen i betonske temelje ograda.</p></article>
+    <article><img src="images/solar-cetka.webp" alt="" loading="lazy"><h3>Solarni paneli</h3><p>Prašinu, polen i ptičji izmet kiša rijetko ispere do kraja. Panele peremo četkom s dovodom vode na teleskopskom štapu, pa dosežemo i one usred krova.</p>
+      <ul><li>Kuće, hale i poslovni objekti</li><li>Limeni krovovi i krovovi pokriveni crijepom</li><li>Čišćenje uz okvire, gdje se nakuplja talog</li></ul></article>
+    <article><img src="images/ploce-disk.webp" alt="" loading="lazy"><h3>Betonske staze i dvorišta</h3><p>Beton s godinama potamni od vlage, zemlje i algi. Peremo ga pod pritiskom, traku po traku, dok se ne vrati njegova prirodna boja.</p>
+      <ul><li>Staze oko kuće i prilazi</li><li>Dvorišta i betonske ploče</li><li>Tamne naslage i zelene mrlje</li></ul></article>
+    <article><img src="images/vrt-poslije.webp" alt="" loading="lazy"><h3>Behaton i uklanjanje korova</h3><p>Kada trava i mahovina zarastu u fuge, staza izgleda zapušteno. Uklanjamo korov, čistimo ivice i peremo cijelu površinu.</p>
+      <ul><li>Korov, trava i mahovina u fugama</li><li>Zarasle ivice i ivičnjaci</li><li>Vrtovi, parkovi i prilazi zgradama</li></ul></article>
+    <article><img src="images/terasa.webp" alt="" loading="lazy"><h3>Terase i pločice</h3><p>Rotacioni čistač pere pločice ravnomjerno, bez tragova mlaza, a prljava voda manje prska po zidovima i ogradi.</p>
+      <ul><li>Vanjske pločice</li><li>Prljavština u fugama</li><li>Terase uz kuću i u dvorištu</li></ul></article>
+    <article><img src="images/oluk.webp" alt="" loading="lazy"><h3>Oluci i rubovi krova</h3><p>Na rubovima krova skupljaju se mahovina i tamne naslage. Rubove peremo dugim nastavkom, zajedno s vanjskom stranom oluka.</p>
+      <ul><li>Vanjska strana oluka</li><li>Rubovi i čeone daske krova</li><li>Kuće, garaže i pomoćni objekti</li></ul></article>
+    <article><img src="images/zid.webp" alt="" loading="lazy"><h3>Zidovi i ograde</h3><p>Zid uz cestu ili dvorište prvi pokupi blato i prašinu. Mlazom pod pritiskom čistimo beton i kamen, čak i na neravnim mjestima.</p>
+      <ul><li>Potporni zidovi i zidići</li><li>Betonski temelji ograda</li><li>Kamene površine</li></ul></article>
   </div>
+  <div class="other"><div><h3>Niste pronašli ono što vam treba?</h3><p>Pošaljite nam fotografiju površine i reći ćemo vam možemo li je očistiti.</p></div><a class="btn" href="#kontakt">Pošaljite upit</a></div>
 </div></section>
 
 <section class="band mist" id="rezultati"><div class="in">
-  <div class="head"><h2>Isti vrt, deset dana kasnije</h2><p>Staze su bile zarasle u travu i korov. Snimljeno 2. i 12. augusta 2026. Povucite svaku sliku lijevo ili desno.</p></div>
+  <div class="head"><h2>Isti vrt, deset dana kasnije</h2><p>Staze su bile zarasle u travu i korov. Fotografije su snimljene 2. i 12. augusta 2026. Povucite klizač na svakoj od njih lijevo ili desno.</p></div>
   <div class="trio">
     <div><div class="ba" data-n="staza" data-alt="a1"></div><h3>Glavna staza</h3></div>
     <div><div class="ba" data-n="ulaz" data-alt="a2"></div><h3>Prilaz zgradi</h3></div>
-    <div><div class="ba" data-n="prilaz" data-alt="a3"></div><h3>Staza kroz park</h3></div>
+    <div><div class="ba" data-n="prilaz" data-alt="a3"></div><h3>Staza između drveća</h3></div>
   </div>
 </div></section>
 
 <section class="solar">
   <img src="images/solar-krov.webp" alt="" loading="lazy">
   <div><h2>Cijeli krov, panel po panel</h2>
-  <p>Prašina, polen i ptičji izmet zaklanjaju sunce. Čist panel prima više svjetla. Na ovoj hali smo oprali obje strane krova i panele iznad ulaza.</p>
-  <a class="btn alt" href="#kontakt">Pitajte za vaš krov</a></div>
+  <p>Kroz sloj prašine do solarnih ćelija dolazi manje svjetlosti, a čist panel iskoristi više sunca. Na ovoj hali oprali smo panele na obje strane krova, kao i one iznad ulaza.</p>
+  <a class="btn alt" href="#kontakt">Zatražite ponudu za svoj krov</a></div>
 </section>
 
 <section class="band" id="galerija"><div class="in">
-  <div class="head"><h2>S terena</h2><p>Dodirnite fotografiju da je povećate.</p></div>
+  <div class="head"><h2>S terena</h2><p>Odaberite fotografiju da biste je uvećali.</p></div>
   <div class="gal" id="gal"></div>
 </div></section>
 
 <section class="band mist"><div class="in">
-  <div class="head"><h2>Kako do čiste površine</h2></div>
+  <div class="head"><h2>Kako do čiste površine?</h2></div>
   <ol class="steps">
-    <li><h3>Pošaljite sliku</h3><p>Napišite gdje se nalazite, šta treba očistiti i kolika je površina.</p></li>
-    <li><h3>Dogovorimo cijenu i termin</h3><p>Javimo vam se s ponudom i predložimo dan.</p></li>
-    <li><h3>Mi čistimo</h3><p>Dolazimo s opremom, a vi na kraju pregledate rezultat.</p></li>
+    <li><h3>Pošaljite fotografiju</h3><p>Napišite nam gdje se nalazite, šta treba očistiti i kolika je približno površina.</p></li>
+    <li><h3>Dogovaramo cijenu i termin</h3><p>Javljamo vam se s ponudom i predlažemo dan dolaska.</p></li>
+    <li><h3>Čistimo</h3><p>Dolazimo sa svojom opremom, a na kraju zajedno pregledamo rezultat.</p></li>
   </ol>
+</div></section>
+
+<section class="band" id="pitanja"><div class="in">
+  <div class="head"><h2>Česta pitanja</h2></div>
+  <div class="faq">
+    <details><summary>Koliko košta čišćenje?</summary><p>Cijena zavisi od veličine površine, količine prljavštine i pristupa. Pošaljite nam nekoliko fotografija i približne mjere, pa ćemo vam pripremiti ponudu.</p></details>
+    <details><summary>Koliko često treba čistiti solarne panele?</summary><p>Zavisi od okoline. Paneli uz prometnu cestu, polja ili drveće prljaju se brže. Ako na njima vidite sloj prašine, ptičji izmet ili talog uz okvir, vrijeme je za pranje.</p></details>
+    <details><summary>Hoće li korov ponovo izrasti između ploča?</summary><p>S vremenom može, jer vjetar u fuge nanosi zemlju i sjeme. Redovno metenje i povremeno pranje znatno usporavaju njegov rast.</p></details>
+    <details><summary>Šta trebam pripremiti prije vašeg dolaska?</summary><p>Sklonite vozila, namještaj i saksije s površine koju čistimo i zatvorite obližnje prozore. O priključku za vodu i pristupu krovu dogovorit ćemo se unaprijed.</p></details>
+  </div>
 </div></section>
 
 <section class="band contact" id="kontakt"><div class="in">
   <div>
     <h2>Zatražite ponudu</h2>
-    <p>Popunite nekoliko polja i pripremit ćemo email za vas. Priložite i fotografiju, tako najbrže procijenimo posao.</p>
+    <p>Popunite obrazac i otvorit će vam se <span style="white-space:nowrap">e-mail</span> s već napisanim upitom. Prije slanja priložite i fotografiju, jer tako najlakše procjenjujemo posao.</p>
     <a class="mail" id="mail"></a>
-    <div class="acts" id="direct"><button class="btn alt" type="button" id="copy">Kopiraj adresu</button></div>
+    <div class="acts" id="direct"><button class="btn alt" type="button" id="copy">Kopirajte adresu</button></div>
   </div>
   <form id="ask">
     <fieldset><legend>Šta treba očistiti?</legend><div class="chips" id="chips"></div></fieldset>
-    <label for="f-name"><span>Ime</span><input type="text" id="f-name" autocomplete="name"></label>
+    <label for="f-name"><span>Ime i prezime</span><input type="text" id="f-name" autocomplete="name"></label>
     <label for="f-place"><span>Mjesto</span><input type="text" id="f-place" autocomplete="address-level2"></label>
     <label for="f-msg"><span>Površina i napomene</span><textarea id="f-msg"></textarea></label>
-    <button class="btn">Otvori email s upitom</button>
+    <button class="btn">Otvorite e-mail s upitom</button>
     <p id="note" role="status"></p>
   </form>
 </div></section>
 </main>
 
-<footer><div class="in"><img src="images/logo.webp" alt="EM Clean – Profesionalno čišćenje" loading="lazy"><span>Solarni paneli, staze, terase, oluci i zidovi</span><span>© 2026 EM Clean</span></div></footer>
+<footer><div class="in"><img src="images/logo.webp" alt="EM Clean – Profesionalno čišćenje" loading="lazy"><span>Solarni paneli, staze, behaton, terase, oluci i zidovi</span><span>© 2026 EM Clean</span></div></footer>
 
 <dialog id="box"><img alt=""><form method="dialog"><button class="btn alt" type="button" id="prev">Prethodna</button><button class="btn alt" type="button" id="next">Sljedeća</button><button class="btn alt">Zatvori</button></form></dialog>
 
@@ -242,12 +272,12 @@ const PHONE = ''; // e.g. '+387 61 000 000'. When filled in, Call and WhatsApp b
 // =====================================
 
 const X = {
-before:'Prije',after:'Poslije',slide:'Uporedi prije i poslije',
+before:'Prije',after:'Poslije',slide:'Uporedite prije i poslije',
 a0:'Kružna staza u vrtu',a1:'Glavna staza u vrtu',a2:'Staza prema bijeloj zgradi',a3:'Staza između drveća',
 call:'Pozovite',copied:'Adresa je kopirana.',nocopy:'Kopiranje nije uspjelo. Adresa je: ',
-subj:'Upit za čišćenje',what:'Šta treba očistiti',name:'Ime',place:'Mjesto',msg:'Napomene',
-opened:'Ako se email nije otvorio, pišite nam direktno na '};
-const JOBS=['Solarni paneli','Staze i dvorište','Terasa','Oluci','Zid ili ograda','Nešto drugo'];
+subj:'Upit za čišćenje',what:'Šta treba očistiti',name:'Ime i prezime',place:'Mjesto',msg:'Površina i napomene',
+opened:'Ako se e-mail nije otvorio, pišite nam direktno na '};
+const JOBS=['Solarni paneli','Staza ili dvorište','Behaton i korov','Terasa','Oluci i rub krova','Zid ili ograda','Nešto drugo'];
 const PICS=[
 ['zid','Pranje temelja ograde pod pritiskom'],
 ['g-voda','Pranje solarnih panela na krovu'],
@@ -255,9 +285,9 @@ const PICS=[
 ['g-cetka','Četka s dovodom vode na prašnjavom panelu'],
 ['ploce-disk','Očišćena traka na betonskoj stazi'],
 ['vrt-poslije','Očišćena staza oko čempresa'],
-['g-tim','Tim čisti panele četkom na štapu'],
-['g-crijep','Čišćenje panela iznad crijepa'],
-['g-dron','Krov pun solarnih panela iz zraka'],
+['g-tim','Naš tim čisti panele četkom na teleskopskom štapu'],
+['g-crijep','Čišćenje panela na krovu pokrivenom crijepom'],
+['g-dron','Krov prekriven solarnim panelima, snimljen iz zraka'],
 ['oluk','Pranje ruba krova i oluka'],
 ['g-rub','Čišćenje panela uz rub krova'],
 ['terasa','Čišćenje pločica na terasi']];
@@ -288,7 +318,7 @@ all('#chips span').forEach((e,i)=>e.textContent=JOBS[i]);
 if($('tel'))$('tel').textContent=t('call')+' '+PHONE;
 
 const root=document.documentElement;
-const setTheme=v=>{root.dataset.theme=v;$('theme').setAttribute('aria-label',v==='dark'?'Uključi svijetlu temu':'Uključi tamnu temu');document.querySelector('meta[name=theme-color]').content=v==='dark'?'#081226':'#ffffff'};
+const setTheme=v=>{root.dataset.theme=v;$('theme').setAttribute('aria-label',v==='dark'?'Uključite svijetlu temu':'Uključite tamnu temu');document.querySelector('meta[name=theme-color]').content=v==='dark'?'#081226':'#ffffff'};
 setTheme(root.dataset.theme);
 $('theme').addEventListener('click',()=>{const v=root.dataset.theme==='dark'?'light':'dark';setTheme(v);try{localStorage.setItem('theme',v)}catch{}});
 
