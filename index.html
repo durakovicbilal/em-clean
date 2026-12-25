@@ -78,12 +78,17 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .ba:has(input:focus-visible){outline:4px solid var(--sun);outline-offset:-4px}
 
 .head{display:grid;grid-template-columns:1.3fr 1fr;gap:16px 56px;align-items:end;margin-bottom:clamp(28px,3.5vw,48px)}
-.serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
+.serv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px}
+.serv article{grid-column:span 2}
+.serv article:nth-child(-n+2),.serv article:nth-child(n+6){grid-column:span 3}
 .serv img{width:100%;height:280px;object-fit:cover;border-radius:14px;margin-bottom:18px}
+.serv article:nth-child(-n+2) img{height:380px}
 .serv p{margin-top:8px}
-.serv ul{margin:12px 0 0;padding:0;list-style:none}
-.serv li{position:relative;padding:3px 0 3px 28px}
-.serv li::before{content:"";position:absolute;left:3px;top:9px;width:14px;height:7px;border:solid var(--sky);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:32px 56px;align-items:start;margin-bottom:clamp(40px,5vw,64px)}
+.about p{margin-top:16px}
+.serv ul,.about ul{margin:12px 0 0;padding:0;list-style:none}
+.serv li,.about li{position:relative;padding:3px 0 3px 28px}
+.serv li::before,.about li::before{content:"";position:absolute;left:3px;top:9px;width:14px;height:7px;border:solid var(--sky);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 .other{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(40px,5vw,64px);padding:clamp(22px,3vw,36px);border-radius:18px;background:var(--mist)}
 .other p{margin-top:6px}
 
@@ -134,8 +139,9 @@ footer img{width:96px;border-radius:12px}
 @media(max-width:900px){
  nav{display:none}
  .gal{columns:3}
- .serv{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hero .top,.head,.solar,.contact .in{grid-template-columns:minmax(0,1fr)}
+ .serv article:nth-child(n){grid-column:span 3}.serv article:last-child{grid-column:1/-1}
+ .serv article:nth-child(n) img{height:280px}
+ .hero .top,.head,.about,.solar,.contact .in{grid-template-columns:minmax(0,1fr)}
  .solar div{padding:44px max(5vw,18px) 56px}
  .solar img{min-height:0;height:340px}
 }
@@ -143,7 +149,7 @@ footer img{width:96px;border-radius:12px}
  header .btn{display:none}
  header .home img{width:42px;height:42px}
  .serv{display:block}.serv article+article{margin-top:40px}
- .serv img{height:250px}
+ .serv article:nth-child(n) img{height:250px}
  .trio,.steps{grid-template-columns:minmax(0,1fr)}
  .gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px}
  .hero .ba{height:270px}.hero .ba img{object-position:62% 50%}
@@ -176,10 +182,23 @@ footer img{width:96px;border-radius:12px}
 </section>
 
 <section class="band" id="usluge"><div class="in">
-  <div class="head"><h2>Šta čistimo</h2><p>Od jedne terase do krova cijele hale. Sve fotografije na ovoj stranici snimljene su na našim poslovima.</p></div>
+  <div class="about">
+    <div><h2>EM Clean – Profesionalno čišćenje i održavanje objekata</h2>
+      <p>EM Clean pruža profesionalne usluge čišćenja, pranja i održavanja različitih vrsta objekata i površina za privatne i poslovne klijente, javne i privatne ustanove, kompanije i druge organizacije.</p>
+      <p>Koristimo savremenu opremu i kvalitetne Hermes proizvode njemačke proizvodnje, uz poseban fokus na kvalitet, sigurnost i profesionalnu izvedbu radova.</p></div>
+    <div><h3>Naše usluge</h3>
+      <ul><li>Visokotlačno pranje različitih površina</li><li>Profesionalno pranje fasada</li><li>Pranje solarnih i fotonaponskih panela</li><li>Pranje staklenih i aluminijskih fasada</li><li>Pranje, tretiranje i farbanje različitih vrsta krovova</li></ul>
+      <p><strong>EM Clean – Pouzdan partner za profesionalno čišćenje i održavanje objekata.</strong></p>
+      <p>Djelujemo na području cijele Bosne i Hercegovine.</p></div>
+  </div>
   <div class="serv">
-    <article><img src="images/solar-cetka.webp" alt="" loading="lazy"><h3>Solarni paneli</h3><p>Prašinu, polen i ptičji izmet kiša rijetko ispere do kraja. Panele peremo četkom s dovodom vode na teleskopskom štapu, pa dosežemo i one usred krova.</p>
+    <article><img src="images/solar-cetka.webp" alt="" loading="lazy"><h3>Pranje solarnih i fotonaponskih panela</h3><p>Profesionalno čišćenje solarnih i fotonaponskih panela uklanja prašinu, prljavštinu, naslage polena, ptičji izmet i druge nečistoće koje mogu smanjiti efikasnost proizvodnje električne energije.</p>
+      <p>Čišćenje obavljamo specijalizovanom opremom, mekanim četkama i demineralizovanom vodom, bez agresivnih hemikalija i abrazivnih sredstava.</p>
+      <p>Cilj je očuvanje panela, optimalna propusnost sunčeve svjetlosti i dugoročno efikasan rad solarnog sistema.</p>
       <ul><li>Kuće, hale i poslovni objekti</li><li>Limeni krovovi i krovovi pokriveni crijepom</li><li>Čišćenje uz okvire, gdje se nakuplja talog</li></ul></article>
+    <article><img src="images/dvoriste-pranje.jpg" alt="" loading="lazy"><h3>Visokotlačno pranje dvorišta i vanjskih površina</h3><p>Profesionalno visokotlačno pranje i održavanje vanjskih površina za restorane, kafiće, hotele, škole, bolnice, vrtiće, javne ustanove, poslovne objekte i privatne posjede.</p>
+      <p>Čistimo terase ugostiteljskih objekata, prilaze, trotoare, parking prostore, dvorišta, stepeništa, betonske, kamene, behaton i druge vrste površina.</p>
+      <p>Uklanjamo tvrdokornu prljavštinu, masnoće, mahovinu, alge i druge naslage, vraćajući površinama uredan i čist izgled.</p></article>
     <article><img src="images/ploce-disk.webp" alt="" loading="lazy"><h3>Betonske staze i dvorišta</h3><p>Beton s godinama potamni od vlage, zemlje i algi. Peremo ga pod pritiskom, traku po traku, dok se ne vrati njegova prirodna boja.</p>
       <ul><li>Staze oko kuće i prilazi</li><li>Dvorišta i betonske ploče</li><li>Tamne naslage i zelene mrlje</li></ul></article>
     <article><img src="images/vrt-poslije.webp" alt="" loading="lazy"><h3>Behaton i uklanjanje korova</h3><p>Kada trava i mahovina zarastu u fuge, staza izgleda zapušteno. Uklanjamo korov, čistimo ivice i peremo cijelu površinu.</p>
