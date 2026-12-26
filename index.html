@@ -80,9 +80,11 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 .head{display:grid;grid-template-columns:1.3fr 1fr;gap:16px 56px;align-items:end;margin-bottom:clamp(28px,3.5vw,48px)}
 .serv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 28px}
 .serv article{grid-column:span 2}
-.serv article:nth-child(-n+2),.serv article:nth-child(n+6){grid-column:span 3}
+.serv article:nth-child(-n+2){grid-column:span 3}
 .serv img{width:100%;height:280px;object-fit:cover;border-radius:14px;margin-bottom:18px}
 .serv article:nth-child(-n+2) img{height:380px}
+.serv img:has(+img){margin-bottom:12px}
+.serv article:nth-child(n) img.full{height:auto}
 .serv p{margin-top:8px}
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:32px 56px;align-items:start;margin-bottom:clamp(40px,5vw,64px)}
 .about p{margin-top:16px}
@@ -139,7 +141,7 @@ footer img{width:96px;border-radius:12px}
 @media(max-width:900px){
  nav{display:none}
  .gal{columns:3}
- .serv article:nth-child(n){grid-column:span 3}.serv article:last-child{grid-column:1/-1}
+ .serv article:nth-child(n){grid-column:span 3}
  .serv article:nth-child(n) img{height:280px}
  .hero .top,.head,.about,.solar,.contact .in{grid-template-columns:minmax(0,1fr)}
  .solar div{padding:44px max(5vw,18px) 56px}
@@ -201,14 +203,19 @@ footer img{width:96px;border-radius:12px}
       <p>Uklanjamo tvrdokornu prljavštinu, masnoće, mahovinu, alge i druge naslage, vraćajući površinama uredan i čist izgled.</p></article>
     <article><img src="images/ploce-disk.webp" alt="" loading="lazy"><h3>Betonske staze i dvorišta</h3><p>Beton s godinama potamni od vlage, zemlje i algi. Peremo ga pod pritiskom, traku po traku, dok se ne vrati njegova prirodna boja.</p>
       <ul><li>Staze oko kuće i prilazi</li><li>Dvorišta i betonske ploče</li><li>Tamne naslage i zelene mrlje</li></ul></article>
-    <article><img src="images/vrt-poslije.webp" alt="" loading="lazy"><h3>Behaton i uklanjanje korova</h3><p>Kada trava i mahovina zarastu u fuge, staza izgleda zapušteno. Uklanjamo korov, čistimo ivice i peremo cijelu površinu.</p>
-      <ul><li>Korov, trava i mahovina u fugama</li><li>Zarasle ivice i ivičnjaci</li><li>Vrtovi, parkovi i prilazi zgradama</li></ul></article>
-    <article><img src="images/terasa.webp" alt="" loading="lazy"><h3>Terase i pločice</h3><p>Rotacioni čistač pere pločice ravnomjerno, bez tragova mlaza, a prljava voda manje prska po zidovima i ogradi.</p>
-      <ul><li>Vanjske pločice</li><li>Prljavština u fugama</li><li>Terase uz kuću i u dvorištu</li></ul></article>
-    <article><img src="images/oluk.webp" alt="" loading="lazy"><h3>Oluci i rubovi krova</h3><p>Na rubovima krova skupljaju se mahovina i tamne naslage. Rubove peremo dugim nastavkom, zajedno s vanjskom stranom oluka.</p>
-      <ul><li>Vanjska strana oluka</li><li>Rubovi i čeone daske krova</li><li>Kuće, garaže i pomoćni objekti</li></ul></article>
-    <article><img src="images/zid.webp" alt="" loading="lazy"><h3>Zidovi i ograde</h3><p>Zid uz cestu ili dvorište prvi pokupi blato i prašinu. Mlazom pod pritiskom čistimo beton i kamen, čak i na neravnim mjestima.</p>
-      <ul><li>Potporni zidovi i zidići</li><li>Betonski temelji ograda</li><li>Kamene površine</li></ul></article>
+    <article><img src="images/vrt-poslije.webp" alt="" loading="lazy"><h3>Pranje behaton ploča, uklanjanje korova i zaštitni tretman</h3><p>EM Clean vrši profesionalno visokotlačno pranje behaton ploča, uklanjanje korova, mahovine, algi i tvrdokornih naslaga iz fuga.</p>
+      <p>Nakon čišćenja moguće je primijeniti odgovarajući zaštitni tretman koji usporava ponovno nicanje korova i razvoj algi i mahovine, čime se produžava uredan izgled površine.</p></article>
+    <article><img src="images/terasa.webp" alt="" loading="lazy"><h3>Mašinsko pranje podova visokim pritiskom</h3><p>EM Clean koristi profesionalni perač podova sa rotacionim diznama koje omogućavaju snažno, ravnomjerno i temeljito čišćenje podnih površina.</p>
+      <p>Rotacioni mlazovi efikasno uklanjaju tvrdokornu prljavštinu, masnoće i naslage, uz smanjeno prskanje vode.</p>
+      <p>Namijenjeno za parkinge, garaže, prilaze, dvorišta, terase restorana i kafića, škole, bolnice, poslovne i javne objekte.</p></article>
+    <article><img src="images/oluk.webp" alt="" loading="lazy"><img src="images/oluk-lisce.jpg" alt="Oluk pun suhog lišća i grančica" loading="lazy"><h3>Čišćenje i održavanje oluka</h3><p>EM Clean vrši profesionalno čišćenje krovnih i odvodnih oluka od lišća, granja, blata, mahovine i drugih nečistoća.</p>
+      <p>Uklanjanjem začepljenja omogućavamo nesmetan protok kišnice i sprečavamo prelijevanje vode, vlagu i potencijalna oštećenja fasade i objekta.</p>
+      <p>Usluge su namijenjene stambenim, poslovnim i industrijskim objektima.</p></article>
+    <article><img src="images/krov-pranje.jpg" alt="" loading="lazy"><img class="full" src="images/krov-prije-poslije.jpg" alt="Krov obrastao mahovinom i isti krov nakon farbanja" loading="lazy"><h3>Pranje, tretiranje i farbanje krovova</h3><p>EM Clean pruža profesionalne usluge pranja, tretiranja i farbanja krovova od različitih materijala, uključujući crijep, lim, beton i druge krovne pokrivače.</p>
+      <p>Uklanjamo mahovinu, alge, lišajeve i tvrdokorne nečistoće, uz mogućnost zaštitnog tretmana i završnog farbanja kvalitetnim Caparol premazima.</p>
+      <p>Obnova krova nije namijenjena samo dotrajalim i zaprljanim površinama. Ako niste zadovoljni dosadašnjim izgledom krova ili jednostavno želite osvježiti vanjski izgled svog doma, farbanjem možete postići moderniji i estetski privlačniji izgled kuće, povećati njenu tržišnu vrijednost i produžiti vijek trajanja krovnog pokrivača.</p></article>
+    <article><img src="images/zid.webp" alt="" loading="lazy"><h3>Zidovi i ograde</h3><p>EM Clean pruža profesionalne usluge čišćenja vanjskih zidova i ograda od betona, kamena, cigle, metala, drveta i drugih materijala.</p>
+      <p>Uklanjamo prljavštinu, prašinu, alge, mahovinu i atmosferske naslage, koristeći odgovarajuće metode i sredstva za svaki tip površine, uz očuvanje njenog izgleda i strukture.</p></article>
   </div>
   <div class="other"><div><h3>Niste pronašli ono što vam treba?</h3><p>Pošaljite nam fotografiju površine i reći ćemo vam možemo li je očistiti.</p></div><a class="btn" href="#kontakt">Pošaljite upit</a></div>
 </div></section>
