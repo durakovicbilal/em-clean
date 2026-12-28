@@ -33,7 +33,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 h1,h2,h3{font-stretch:112%;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,60px);font-weight:850}
+h1{font-size:clamp(30px,4vw,50px);font-weight:850}
+h1 span{display:block;margin-bottom:.25em;font-size:1.3em}
 h2{font-size:clamp(30px,4vw,48px);font-weight:850}
 h3{font-size:23px;font-weight:800}
 p{margin:0;max-width:62ch}
@@ -97,12 +98,10 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
 
 .mist{background:var(--mist)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.trio h3{margin-top:14px;font-size:20px}
 
-.solar{background:var(--deep);color:#fff;display:grid;grid-template-columns:1.25fr 1fr}
-.solar img{width:100%;height:100%;min-height:420px;object-fit:cover}
-.solar div{padding:clamp(40px,6vw,96px) max(5vw,18px) clamp(40px,6vw,96px) clamp(18px,5vw,80px);align-self:center}
-.solar p{margin:20px 0 28px;font-size:18px}
+.solar{background:var(--deep)}
+.solar img{width:100%;height:clamp(340px,70vh,680px);object-fit:cover}
+.solar div{padding:32px max(5vw,18px);text-align:center}
 
 .gal{columns:4;column-gap:14px}
 .gal button{display:block;width:100%;padding:0;margin:0 0 14px;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--mist);break-inside:avoid}
@@ -113,14 +112,17 @@ dialog::backdrop{background:#0a2458e6}
 dialog img{max-width:94vw;max-height:80vh;border-radius:10px;margin:auto}
 dialog form{display:flex;justify-content:center;gap:10px;margin-top:14px}
 
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin:0;padding:0;list-style:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;margin:0;padding:0;list-style:none}
 .steps li{border-top:5px solid var(--sky);padding-top:18px}
 .steps p{margin-top:6px}
 
 .contact{background:var(--hero);color:var(--hero-ink)}
 .contact .in{display:grid;grid-template-columns:1fr 1.1fr;gap:40px 72px;align-items:start}
 .contact .in>div>p{font-size:18px;font-weight:500;margin:18px 0 26px}
-.mail{display:block;font-size:clamp(19px,2.2vw,27px);font-weight:800;margin-bottom:14px;overflow-wrap:anywhere}
+.info{display:grid;gap:14px;margin:0 0 26px}
+.info dt{font-size:15px;font-weight:600}
+.info dd{margin:0;font-size:clamp(18px,1.8vw,22px);font-weight:800;overflow-wrap:anywhere}
+#ask p{margin-top:8px}
 #ask{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
 label,legend{font-weight:700;font-size:16px;padding:0}
 #ask input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 17px/1.4 Archivo,Arial,sans-serif}
@@ -143,9 +145,9 @@ footer img{width:96px;border-radius:12px}
  .gal{columns:3}
  .serv article:nth-child(n){grid-column:span 3}
  .serv article:nth-child(n) img{height:280px}
- .hero .top,.head,.about,.solar,.contact .in{grid-template-columns:minmax(0,1fr)}
- .solar div{padding:44px max(5vw,18px) 56px}
- .solar img{min-height:0;height:340px}
+ .hero .top,.head,.about,.contact .in{grid-template-columns:minmax(0,1fr)}
+ .solar img{height:340px}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
  header .btn{display:none}
@@ -174,9 +176,9 @@ footer img{width:96px;border-radius:12px}
 <main id="top">
 <section class="hero">
   <div class="in top">
-    <h1>Profesionalno čišćenje solarnih panela, staza i terasa</h1>
+    <h1><span>EM CLEAN</span> Profesionalno čišćenje, pranje i održavanje privatnih, poslovnih i javnih objekata</h1>
     <div>
-      <p>Uklanjamo prljavštinu, mahovinu i korov oko kuća, firmi i ustanova. Pomjerite klizač i pogledajte razliku.</p>
+      <p>Specijalizovani za visokotlačno pranje, čišćenje fasada, krovova, solarnih panela, staklenih površina i drugih vanjskih površina. Usluge pružamo fizičkim i pravnim licima, privatnim i javnim ustanovama na području cijele Bosne i Hercegovine.</p>
       <div class="acts"><a class="btn" href="#kontakt">Zatražite ponudu</a><a class="btn alt" href="#galerija">Pogledajte radove</a></div>
     </div>
   </div>
@@ -220,20 +222,17 @@ footer img{width:96px;border-radius:12px}
   <div class="other"><div><h3>Niste pronašli ono što vam treba?</h3><p>Pošaljite nam fotografiju površine i reći ćemo vam možemo li je očistiti.</p></div><a class="btn" href="#kontakt">Pošaljite upit</a></div>
 </div></section>
 
-<section class="band mist" id="rezultati"><div class="in">
-  <div class="head"><h2>Isti vrt, deset dana kasnije</h2><p>Staze su bile zarasle u travu i korov. Fotografije su snimljene 2. i 12. augusta 2026. Povucite klizač na svakoj od njih lijevo ili desno.</p></div>
+<section class="band mist" id="rezultati" aria-label="Prije i poslije"><div class="in">
   <div class="trio">
-    <div><div class="ba" data-n="staza" data-alt="a1"></div><h3>Glavna staza</h3></div>
-    <div><div class="ba" data-n="ulaz" data-alt="a2"></div><h3>Prilaz zgradi</h3></div>
-    <div><div class="ba" data-n="prilaz" data-alt="a3"></div><h3>Staza između drveća</h3></div>
+    <div><div class="ba" data-n="staza" data-alt="a1"></div></div>
+    <div><div class="ba" data-n="ulaz" data-alt="a2"></div></div>
+    <div><div class="ba" data-n="prilaz" data-alt="a3"></div></div>
   </div>
 </div></section>
 
 <section class="solar">
   <img src="images/solar-krov.webp" alt="" loading="lazy">
-  <div><h2>Cijeli krov, panel po panel</h2>
-  <p>Kroz sloj prašine do solarnih ćelija dolazi manje svjetlosti, a čist panel iskoristi više sunca. Na ovoj hali oprali smo panele na obje strane krova, kao i one iznad ulaza.</p>
-  <a class="btn alt" href="#kontakt">Zatražite ponudu za svoj krov</a></div>
+  <div><a class="btn alt" href="#kontakt">Zatražite ponudu za svoj krov</a></div>
 </section>
 
 <section class="band" id="galerija"><div class="in">
@@ -242,22 +241,31 @@ footer img{width:96px;border-radius:12px}
 </div></section>
 
 <section class="band mist"><div class="in">
-  <div class="head"><h2>Kako do čiste površine?</h2></div>
+  <div class="head"><h2>Kako do čistih površina uz EM Clean?</h2></div>
   <ol class="steps">
-    <li><h3>Pošaljite fotografiju</h3><p>Napišite nam gdje se nalazite, šta treba očistiti i kolika je približno površina.</p></li>
-    <li><h3>Dogovaramo cijenu i termin</h3><p>Javljamo vam se s ponudom i predlažemo dan dolaska.</p></li>
-    <li><h3>Čistimo</h3><p>Dolazimo sa svojom opremom, a na kraju zajedno pregledamo rezultat.</p></li>
+    <li><h3>1. Pošaljite upit ili fotografiju</h3><p>Pošaljite nam fotografiju površine koju je potrebno očistiti, navedite lokaciju i približnu kvadraturu. Na osnovu dostavljenih informacija izvršit ćemo početnu procjenu potrebnih radova.</p></li>
+    <li><h3>2. Dogovaramo ponudu i termin</h3><p>Analiziramo stanje površine, odabiremo odgovarajuću metodu čišćenja i predlažemo optimalno rješenje. Dostavljamo vam ponudu i dogovaramo termin izvođenja radova.</p></li>
+    <li><h3>3. Profesionalno čišćenje</h3><p>Na dogovorenu lokaciju dolazimo s profesionalnom opremom i odgovarajućim sredstvima za čišćenje. Radove izvodimo pažljivo, efikasno i u skladu s vrstom materijala i zahtjevima površine.</p></li>
+    <li><h3>4. Kontrola kvaliteta i završetak radova</h3><p>Nakon završenog čišćenja vršimo pregled izvedenih radova i zajedno s klijentom provjeravamo postignuti rezultat. Naš cilj je kvalitetno obavljen posao i zadovoljstvo klijenta.</p></li>
   </ol>
 </div></section>
 
 <section class="band contact" id="kontakt"><div class="in">
   <div>
-    <h2>Zatražite ponudu</h2>
-    <p>Popunite obrazac i otvorit će vam se <span style="white-space:nowrap">e-mail</span> s već napisanim upitom. Prije slanja priložite i fotografiju, jer tako najlakše procjenjujemo posao.</p>
-    <a class="mail" id="mail"></a>
-    <div class="acts" id="direct"><button class="btn alt" type="button" id="copy">Kopirajte adresu</button></div>
+    <h2>Kontaktirajte EM Clean</h2>
+    <p>EM Clean – Profesionalno čišćenje i održavanje objekata</p>
+    <dl class="info">
+      <div><dt>Telefon</dt><dd><a id="tel"></a></dd></div>
+      <div><dt>E-mail</dt><dd><a id="mail"></a></dd></div>
+      <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/share/1CeokhKLGn/" target="_blank" rel="noopener">EM Clean na Facebooku</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/emclean.bih/" target="_blank" rel="noopener">@emclean.bih</a></dd></div>
+      <div><dt>Područje rada</dt><dd>Cijela Bosna i Hercegovina</dd></div>
+    </dl>
+    <p><strong>Besplatna procjena i izlazak na teren na području Kantona Sarajevo.</strong></p>
+    <div class="acts"><a class="btn" id="call">Pozovite</a><button class="btn alt" type="button" id="copy">Kopirajte e-mail adresu</button></div>
   </div>
   <form id="ask">
+    <div><h3>Zatražite ponudu</h3><p>Popunite obrazac i otvorit će vam se <span style="white-space:nowrap">e-mail</span> s već napisanim upitom. Prije slanja priložite i fotografiju, jer tako najlakše procjenjujemo posao.</p></div>
     <fieldset><legend>Šta treba očistiti?</legend><div class="chips" id="chips"></div></fieldset>
     <label for="f-name"><span>Ime i prezime</span><input type="text" id="f-name" autocomplete="name"></label>
     <label for="f-place"><span>Mjesto</span><input type="text" id="f-place" autocomplete="address-level2"></label>
@@ -276,13 +284,14 @@ footer img{width:96px;border-radius:12px}
 {
 // ===== EDIT CONTACT DETAILS HERE =====
 const EMAIL = 'emclean.bih@gmail.com';
-const PHONE = ''; // e.g. '+387 61 000 000'. When filled in, Call and WhatsApp buttons appear.
+const PHONE = '064 423 1139';
+const PHONE_LINK = '+387644231139'; // same number, international format
 // =====================================
 
 const X = {
 before:'Prije',after:'Poslije',slide:'Uporedite prije i poslije',
 a0:'Kružna staza u vrtu',a1:'Glavna staza u vrtu',a2:'Staza prema bijeloj zgradi',a3:'Staza između drveća',
-call:'Pozovite',copied:'Adresa je kopirana.',nocopy:'Kopiranje nije uspjelo. Adresa je: ',
+copied:'Adresa je kopirana.',nocopy:'Kopiranje nije uspjelo. Adresa je: ',
 subj:'Upit za čišćenje',what:'Šta treba očistiti',name:'Ime i prezime',place:'Mjesto',msg:'Površina i napomene',
 opened:'Ako se e-mail nije otvorio, pišite nam direktno na '};
 const JOBS=['Solarni paneli','Staza ili dvorište','Behaton i korov','Terasa','Oluci i rub krova','Zid ili ograda','Nešto drugo'];
@@ -312,8 +321,7 @@ for(const e of all('.ba')){
 $('gal').innerHTML=PICS.map(([f],i)=>`<button type="button" data-i="${i}"><img src="images/${f}.webp" loading="lazy" alt=""></button>`).join('');
 $('chips').innerHTML=JOBS.map((_,i)=>`<label><input type="checkbox" id="job-${i}"><span></span></label>`).join('');
 $('mail').textContent=EMAIL; $('mail').href='mailto:'+EMAIL;
-if(PHONE){const d=PHONE.replace(/[^\d+]/g,'');
-  $('direct').insertAdjacentHTML('afterbegin',`<a class="btn" id="tel" href="tel:${d}"></a><a class="btn" href="https://wa.me/${d.replace('+','')}">WhatsApp</a>`)}
+$('tel').textContent=PHONE; $('tel').href=$('call').href='tel:'+PHONE_LINK;
 
 for(const e of all('.ba')){const a=t(e.dataset.alt);
   e.querySelector('.a').alt=a+', poslije'; e.querySelector('.b').alt=a+', prije';
@@ -323,7 +331,6 @@ all('#gal img').forEach((e,i)=>e.alt=PICS[i][1]);
 all('.serv article').forEach(e=>e.querySelector('img').alt=e.querySelector('h3').textContent);
 document.querySelector('.solar img').alt=PICS[8][1];
 all('#chips span').forEach((e,i)=>e.textContent=JOBS[i]);
-if($('tel'))$('tel').textContent=t('call')+' '+PHONE;
 
 const root=document.documentElement;
 const setTheme=v=>{root.dataset.theme=v;$('theme').setAttribute('aria-label',v==='dark'?'Uključite svijetlu temu':'Uključite tamnu temu');document.querySelector('meta[name=theme-color]').content=v==='dark'?'#081226':'#ffffff'};
