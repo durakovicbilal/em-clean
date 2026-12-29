@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>EM Clean – Profesionalno čišćenje</title>
-<meta name="claude:search" content="Website of EM Clean, a pressure washing and solar panel cleaning business. Visitors drag before and after photo sliders, browse services and a photo gallery, and prepare an email asking for a quote. Sky blue and navy look taken from the logo, in Bosnian, with a light and dark theme. Business landing page, portfolio site.">
+<meta name="claude:search" content="Website of EM Clean, a pressure washing and solar panel cleaning business. Visitors drag before and after photo sliders, browse services and a photo gallery, and find contact details. Sky blue and navy look taken from the logo, in Bosnian, with a light and dark theme. Business landing page, portfolio site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="EM Clean: profesionalno čišćenje solarnih panela, staza, behatona, terasa, oluka i zidova. Pogledajte fotografije prije i poslije čišćenja i zatražite ponudu.">
 <meta property="og:title" content="EM Clean – Profesionalno čišćenje">
@@ -117,24 +117,11 @@ dialog form{display:flex;justify-content:center;gap:10px;margin-top:14px}
 .steps p{margin-top:6px}
 
 .contact{background:var(--hero);color:var(--hero-ink)}
-.contact .in{display:grid;grid-template-columns:1fr 1.1fr;gap:40px 72px;align-items:start}
 .contact .in>div>p{font-size:18px;font-weight:500;margin:18px 0 26px}
-.info{display:grid;gap:14px;margin:0 0 26px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px 40px;margin:0 0 26px}
 .info dt{font-size:15px;font-weight:600}
 .info dd{margin:0;font-size:clamp(18px,1.8vw,22px);font-weight:800;overflow-wrap:anywhere}
-#ask p{margin-top:8px}
-#ask{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;gap:18px}
-label,legend{font-weight:700;font-size:16px;padding:0}
-#ask input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 17px/1.4 Archivo,Arial,sans-serif}
-textarea{min-height:96px;resize:vertical}
-fieldset{border:0;margin:0;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chips label{position:relative;font-weight:600}
-.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.chips span{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:99px}
-.chips input:checked+span{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
-.chips input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
-#note{font-size:15px;min-height:1.5em}
+.contact #note{font-size:15px;min-height:1.5em;margin:12px 0 0}
 
 footer{background:var(--deep);color:#fff;padding:36px max(5vw,18px)}
 footer .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
@@ -145,7 +132,7 @@ footer img{width:96px;border-radius:12px}
  .gal{columns:3}
  .serv article:nth-child(n){grid-column:span 3}
  .serv article:nth-child(n) img{height:280px}
- .hero .top,.head,.about,.contact .in{grid-template-columns:minmax(0,1fr)}
+ .hero .top,.head,.about{grid-template-columns:minmax(0,1fr)}
  .solar img{height:340px}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -263,16 +250,8 @@ footer img{width:96px;border-radius:12px}
     </dl>
     <p><strong>Besplatna procjena i izlazak na teren na području Kantona Sarajevo.</strong></p>
     <div class="acts"><a class="btn" id="call">Pozovite</a><button class="btn alt" type="button" id="copy">Kopirajte e-mail adresu</button></div>
-  </div>
-  <form id="ask">
-    <div><h3>Zatražite ponudu</h3><p>Popunite obrazac i otvorit će vam se <span style="white-space:nowrap">e-mail</span> s već napisanim upitom. Prije slanja priložite i fotografiju, jer tako najlakše procjenjujemo posao.</p></div>
-    <fieldset><legend>Šta treba očistiti?</legend><div class="chips" id="chips"></div></fieldset>
-    <label for="f-name"><span>Ime i prezime</span><input type="text" id="f-name" autocomplete="name"></label>
-    <label for="f-place"><span>Mjesto</span><input type="text" id="f-place" autocomplete="address-level2"></label>
-    <label for="f-msg"><span>Površina i napomene</span><textarea id="f-msg"></textarea></label>
-    <button class="btn">Otvorite e-mail s upitom</button>
     <p id="note" role="status"></p>
-  </form>
+  </div>
 </div></section>
 </main>
 
@@ -291,10 +270,7 @@ const PHONE_LINK = '+387644231139'; // same number, international format
 const X = {
 before:'Prije',after:'Poslije',slide:'Uporedite prije i poslije',
 a0:'Kružna staza u vrtu',a1:'Glavna staza u vrtu',a2:'Staza prema bijeloj zgradi',a3:'Staza između drveća',
-copied:'Adresa je kopirana.',nocopy:'Kopiranje nije uspjelo. Adresa je: ',
-subj:'Upit za čišćenje',what:'Šta treba očistiti',name:'Ime i prezime',place:'Mjesto',msg:'Površina i napomene',
-opened:'Ako se e-mail nije otvorio, pišite nam direktno na '};
-const JOBS=['Solarni paneli','Staza ili dvorište','Behaton i korov','Terasa','Oluci i rub krova','Zid ili ograda','Nešto drugo'];
+copied:'Adresa je kopirana.',nocopy:'Kopiranje nije uspjelo. Adresa je: '};
 const PICS=[
 ['zid','Pranje temelja ograde pod pritiskom'],
 ['g-voda','Pranje solarnih panela na krovu'],
@@ -310,7 +286,6 @@ const PICS=[
 ['terasa','Čišćenje pločica na terasi']];
 
 const $=i=>document.getElementById(i), all=s=>[...document.querySelectorAll(s)];
-const store={get(k){try{return sessionStorage.getItem(k)}catch{return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}}};
 const t=k=>X[k];
 
 for(const e of all('.ba')){
@@ -319,7 +294,6 @@ for(const e of all('.ba')){
   const r=e.querySelector('input'); r.addEventListener('input',()=>e.style.setProperty('--x',r.value+'%'));
 }
 $('gal').innerHTML=PICS.map(([f],i)=>`<button type="button" data-i="${i}"><img src="images/${f}.webp" loading="lazy" alt=""></button>`).join('');
-$('chips').innerHTML=JOBS.map((_,i)=>`<label><input type="checkbox" id="job-${i}"><span></span></label>`).join('');
 $('mail').textContent=EMAIL; $('mail').href='mailto:'+EMAIL;
 $('tel').textContent=PHONE; $('tel').href=$('call').href='tel:'+PHONE_LINK;
 
@@ -330,7 +304,6 @@ for(const e of all('.ba')){const a=t(e.dataset.alt);
 all('#gal img').forEach((e,i)=>e.alt=PICS[i][1]);
 all('.serv article').forEach(e=>e.querySelector('img').alt=e.querySelector('h3').textContent);
 document.querySelector('.solar img').alt=PICS[8][1];
-all('#chips span').forEach((e,i)=>e.textContent=JOBS[i]);
 
 const root=document.documentElement;
 const setTheme=v=>{root.dataset.theme=v;$('theme').setAttribute('aria-label',v==='dark'?'Uključite svijetlu temu':'Uključite tamnu temu');document.querySelector('meta[name=theme-color]').content=v==='dark'?'#081226':'#ffffff'};
@@ -345,16 +318,6 @@ box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==
 box.addEventListener('click',e=>{if(e.target===box)box.close()});
 
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);$('note').textContent=t('copied')}catch{$('note').textContent=t('nocopy')+EMAIL}});
-
-const fields=all('#ask input,#ask textarea');
-try{const d=JSON.parse(store.get('draft')||'{}');for(const f of fields)if(f.id in d)f.type==='checkbox'?f.checked=d[f.id]:f.value=d[f.id]}catch{}
-$('ask').addEventListener('input',()=>store.set('draft',JSON.stringify(Object.fromEntries(fields.map(f=>[f.id,f.type==='checkbox'?f.checked:f.value])))));
-$('ask').addEventListener('submit',e=>{e.preventDefault();
-  const jobs=JOBS.filter((_,i)=>$('job-'+i).checked).join(', ');
-  const body=[[t('what'),jobs],[t('name'),$('f-name').value],[t('place'),$('f-place').value],[t('msg'),$('f-msg').value]].filter(r=>r[1].trim()).map(r=>r.join(': ')).join('\r\n');
-  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(t('subj')+' – EM Clean')}&body=${encodeURIComponent(body)}`;
-  $('note').textContent=t('opened')+EMAIL;
-});
 }
 </script>
 </body>
